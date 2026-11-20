@@ -1,0 +1,8 @@
+target
+mock-gateway/target
+console/node_modules
+console/.next
+ml-scorer/data
+**/__pycache__
+.git
+.idea
