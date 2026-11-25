@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:9001}
+spring:
+  application:
+    name: mock-gateway
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+gateway:
+  name: ${GATEWAY_NAME:gw_a}
+  success-rate: ${SUCCESS_RATE:0.95}
+  timeout-rate: ${TIMEOUT_RATE:0.0}
+  error-rate: ${ERROR_RATE:0.0}
+  malformed-rate: ${MALFORMED_RATE:0.0}
+  lie-rate: ${LIE_RATE:0.0}
+  latency-ms: ${LATENCY_MS:120}
+  jitter-ms: ${JITTER_MS:80}
+  hang-ms: ${HANG_MS:15000}
+  callback-url: ${CALLBACK_URL:}
+  callback-secret: ${CALLBACK_SECRET:dev-callback-secret}
+  callback-delay-ms: ${CALLBACK_DELAY_MS:5000}
