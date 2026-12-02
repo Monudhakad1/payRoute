@@ -1,0 +1,52 @@
+# Rendered by the nginx image's envsubst at start: ${DOMAIN} comes from the environment.
+server {
+    listen 80;
+    server_name ${DOMAIN};
+
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+
+    client_max_body_size 64k;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 15s;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+
+    # Operators only: the console, the ops API and the agent sit behind basic auth.
+    auth_basic "PayRoute operators";
+    auth_basic_user_file /etc/nginx/htpasswd;
+
+    # The payment API, for authenticated callers (per-merchant API keys are out of scope; see README).
+    location = /v1/payments { proxy_pass http://payroute:8080; }
+    location ~ ^/v1/payments/[A-Za-z0-9_]+$ { proxy_pass http://payroute:8080; }
+
+    # Never public: gateway callbacks come from the gateways on the internal network.
+    location /v1/gateway-callbacks/ { return 404; }
+    location /actuator/ { return 404; }
+
+    location /grafana/ { proxy_pass http://grafana:3000; }
+
+    # Investigations call a thinking model and take longer than ordinary requests.
+    location /api/payroute/v1/agent/investigations {
+        proxy_pass http://console:3000;
+        proxy_read_timeout 310s;
+    }
+    location / { proxy_pass http://console:3000; }
+}
