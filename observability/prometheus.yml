@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # PayRoute in compose (profile app) and, failing that, PayRoute run from the host on 8080.
+  - job_name: payroute
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["payroute:8080", "host.docker.internal:8080"]
