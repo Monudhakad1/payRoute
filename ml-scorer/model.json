@@ -1,0 +1,90 @@
+{
+  "version": "20261204T060631Z",
+  "kind": "logistic_regression",
+  "features": [
+    "amount_band=HIGH",
+    "amount_band=LOW",
+    "amount_band=MID",
+    "bank=AXIS",
+    "bank=HDFC",
+    "bank=ICICI",
+    "bank=SBI",
+    "gateway=gw_a",
+    "gateway=gw_b",
+    "gateway=gw_c",
+    "hour_cos",
+    "hour_sin",
+    "method=card",
+    "method=netbanking",
+    "method=upi",
+    "recent_success_rate"
+  ],
+  "weights": [
+    -0.171109,
+    -0.165765,
+    -0.167242,
+    -0.086352,
+    -0.139341,
+    -0.11009,
+    -0.168333,
+    0.049479,
+    -0.168326,
+    -0.38527,
+    0.024774,
+    0.01824,
+    -0.158468,
+    -0.178177,
+    -0.167471,
+    3.826242
+  ],
+  "intercept": -0.405129,
+  "categorical": [
+    "gateway",
+    "bank",
+    "method",
+    "amount_band"
+  ],
+  "evaluation": {
+    "rows_train": 80000,
+    "rows_test": 20000,
+    "base_rate_test": 0.923,
+    "precision_success": 0.923,
+    "recall_success": 1.0,
+    "precision_failure": 0.0,
+    "recall_failure": 0.0,
+    "roc_auc": 0.5719,
+    "brier": 0.0703,
+    "calibration": [
+      {
+        "bin": "0.5-0.6",
+        "n": 1,
+        "predicted": 0.5563,
+        "observed": 1.0
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 22,
+        "predicted": 0.6652,
+        "observed": 0.6364
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 82,
+        "predicted": 0.756,
+        "observed": 0.5976
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 2667,
+        "predicted": 0.8878,
+        "observed": 0.8894
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 17228,
+        "predicted": 0.93,
+        "observed": 0.9301
+      }
+    ]
+  }
+}
