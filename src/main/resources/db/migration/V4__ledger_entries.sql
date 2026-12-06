@@ -1,4 +1,4 @@
--- Phase 4: double-entry ledger. Append-only, enforced by the database, not by convention.
+-- Double-entry ledger. Append-only, enforced by the database, not by convention.
 CREATE TABLE ledger_entries (
     id           BIGINT      AUTO_INCREMENT PRIMARY KEY,
     payment_id   BIGINT      NOT NULL,

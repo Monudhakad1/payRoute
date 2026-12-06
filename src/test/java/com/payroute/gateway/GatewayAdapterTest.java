@@ -14,7 +14,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 5: translation of real network behaviour into outcomes. No Spring, no mocks: a real
+ * Translation of real network behaviour into outcomes. No Spring, no mocks: a real
  * HTTP server on a real socket, so timeouts and refusals are genuine.
  */
 class GatewayAdapterTest {

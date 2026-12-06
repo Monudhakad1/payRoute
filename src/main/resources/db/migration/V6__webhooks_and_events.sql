@@ -1,4 +1,4 @@
--- Phase 8: merchant webhook deliveries with retry state, and consumer-side deduplication.
+-- Merchant webhook deliveries with retry state, and consumer-side deduplication.
 CREATE TABLE webhook_deliveries (
     id                BIGINT       AUTO_INCREMENT PRIMARY KEY,
     event_id          VARCHAR(80)  NOT NULL,

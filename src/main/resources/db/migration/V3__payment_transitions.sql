@@ -1,4 +1,4 @@
--- Phase 3: every status change, in order. Written by PaymentStateMachine only.
+-- Every status change, in order. Written by PaymentStateMachine only.
 CREATE TABLE payment_transitions (
     id          BIGINT       AUTO_INCREMENT PRIMARY KEY,
     payment_id  BIGINT       NOT NULL,

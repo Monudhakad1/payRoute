@@ -61,23 +61,23 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Phase 7: circuit breaker per gateway (core library, wired by hand). -->
+        <!-- Circuit breaker per gateway (core library, wired by hand). -->
         <dependency>
             <groupId>io.github.resilience4j</groupId>
             <artifactId>resilience4j-circuitbreaker</artifactId>
             <version>${resilience4j.version}</version>
         </dependency>
-        <!-- Phase 8: payment lifecycle events. -->
+        <!-- Payment lifecycle events. -->
         <dependency>
             <groupId>org.springframework.kafka</groupId>
             <artifactId>spring-kafka</artifactId>
         </dependency>
-        <!-- Phase 10: metrics scraped by Prometheus. -->
+        <!-- Metrics scraped by Prometheus. -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-registry-prometheus</artifactId>
         </dependency>
-        <!-- Phase 13: incident agent. Official Anthropic SDK; the read-only tool boundary is our own types. -->
+        <!-- Incident agent. Official Anthropic SDK; the read-only tool boundary is our own types. -->
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>

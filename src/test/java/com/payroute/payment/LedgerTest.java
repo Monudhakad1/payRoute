@@ -13,7 +13,7 @@ import java.util.Random;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Phase 4: double-entry ledger, driven through the real payment flow. */
+/** Double-entry ledger, driven through the real payment flow. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class LedgerTest extends AbstractFlowTest {
 

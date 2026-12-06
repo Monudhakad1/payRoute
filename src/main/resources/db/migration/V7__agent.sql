@@ -1,4 +1,4 @@
--- Phase 13: the agent proposes, a human decides, deterministic code executes.
+-- The agent proposes, a human decides, deterministic code executes.
 CREATE TABLE agent_proposals (
     id              BIGINT       AUTO_INCREMENT PRIMARY KEY,
     trace_id        VARCHAR(40)  NOT NULL,

@@ -17,7 +17,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 2: the payment API and sequential idempotency. */
+/** The payment API and sequential idempotency. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PaymentApiTest extends AbstractIntegrationTest {
 

@@ -3,9 +3,11 @@
 A payment orchestration engine that routes each payment to the healthiest gateway, fails over
 only when it is safe, and never charges a customer twice.
 
+[![CI](https://github.com/Monudhakad1/payRoute/actions/workflows/ci.yml/badge.svg)](https://github.com/Monudhakad1/payRoute/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-green)
 ![MySQL](https://img.shields.io/badge/MySQL-8-blue) ![Redis](https://img.shields.io/badge/Redis-7-red)
 ![Kafka](https://img.shields.io/badge/Kafka-3-black) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 ## Highlights
 
@@ -63,6 +65,19 @@ only when it is safe, and never charges a customer twice.
 4. A late gateway confirmation settles the payment. A second confirmed charge is flagged
    `DUPLICATE_CHARGE` and never booked twice.
 
+## Design principles
+
+The code follows seven rules. Comments such as "(rule 3)" refer to this list.
+
+1. Every outbound call has an explicit connect and read timeout.
+2. A payment's status changes in one place, `PaymentStateMachine.transitionTo`, which validates it.
+3. The ledger entries and the terminal status are written in the same transaction.
+4. Money is a `long` in minor units (paise). `double` and `float` never touch an amount.
+5. A timeout is not a failure: an unknown outcome means `PENDING`, never failover.
+6. Every write path is idempotent: retried requests, replayed events, redelivered webhooks.
+7. Nothing probabilistic moves money. The routing model only ranks gateways, and the incident
+   agent can only propose actions, which a person approves and deterministic code executes.
+
 ## Routing results
 
 Measured with the included offline simulator on **100,000 synthetic payments** (seed 42). The
@@ -84,7 +99,7 @@ simulation results, not production traffic.
 | Observability | Micrometer, Prometheus, Grafana |
 | Testing | JUnit 5, Testcontainers, AssertJ, Mockito |
 | DevOps | Docker, Docker Compose, Nginx, GitHub Actions |
-| Extras | Next.js ops console, Python (scikit-learn, FastAPI) success scorer |
+| Extras | Next.js ops console, Python (scikit-learn, FastAPI) success scorer, read-only incident agent (Anthropic Java SDK) |
 
 ## Project structure
 
@@ -141,9 +156,35 @@ The suite has 89 tests. Integration tests run against real MySQL, Redis and Kafk
 Testcontainers, so Docker must be running. `scripts/chaos.sh` degrades a gateway under load and
 reports how routing reacts.
 
+## Deployment
+
+`docker-compose.prod.yml` runs the whole stack on one Linux server (for example an AWS EC2
+instance with 4 GB of RAM or more). Only Nginx is exposed; it serves HTTPS with a Let's Encrypt
+certificate and puts the console, Grafana and the ops API behind basic auth.
+
+```bash
+cp deploy/.env.example .env                          # fill in every value
+htpasswd -c deploy/nginx/htpasswd admin              # operator login (apache2-utils)
+
+# First certificate (port 80 must be free and DNS must point at the server)
+docker compose -f docker-compose.prod.yml run --rm -p 80:80 --entrypoint certbot certbot \
+  certonly --standalone -d payroute.example.com --agree-tos -m you@example.com
+
+docker compose -f docker-compose.prod.yml up -d
+```
+
+Images are built and pushed to GitHub Container Registry by the **Deploy** workflow, which is
+started by hand from the Actions tab and needs the secrets `DEPLOY_HOST`, `DEPLOY_USER`,
+`DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`. The certbot container renews the certificate; run
+`docker compose -f docker-compose.prod.yml exec nginx nginx -s reload` afterwards to load it.
+
 ## Roadmap
 
 - Transactional outbox, to guarantee event delivery if the app crashes after commit
 - Refund and settlement APIs
 - Per-merchant API keys and rate limiting
 - Integration with a real payment gateway sandbox
+
+## License
+
+Released under the [MIT License](LICENSE).

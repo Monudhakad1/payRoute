@@ -1,4 +1,4 @@
--- Phase 2: what the merchant asked for, and the fingerprint used to detect a reused key
+-- What the merchant asked for, and the fingerprint used to detect a reused key
 -- carrying a different body.
 ALTER TABLE payments
     ADD COLUMN order_id       VARCHAR(64) NOT NULL,

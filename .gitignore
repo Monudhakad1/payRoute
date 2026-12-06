@@ -8,10 +8,4 @@ console/.next/
 ml-scorer/data/
 ml-scorer/.pytest_cache/
 **/__pycache__/
-
-# Local planning and study material (not part of the project)
-CONTEXT.md
-PROMPTS.md
-NOTES.md
-docs/
 console/tsconfig.tsbuildinfo

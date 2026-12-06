@@ -25,7 +25,7 @@ import java.util.function.BooleanSupplier;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Phase 8: after-commit publication, idempotent consumers, and webhook delivery. */
+/** After-commit publication, idempotent consumers, and webhook delivery. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class EventsAndWebhooksTest extends AbstractIntegrationTest {
 

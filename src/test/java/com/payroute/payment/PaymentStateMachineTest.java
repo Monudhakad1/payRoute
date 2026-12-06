@@ -29,7 +29,7 @@ import static com.payroute.payment.TransitionReason.RESOLVED_SUCCEEDED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Phase 3: the state machine, through the one method that changes status. */
+/** The state machine, through the one method that changes status. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PaymentStateMachineTest extends AbstractIntegrationTest {
 

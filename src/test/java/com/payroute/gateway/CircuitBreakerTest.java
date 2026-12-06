@@ -7,7 +7,7 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 7: breaker behaviour, with the real Resilience4j state machine. */
+/** Breaker behaviour, with the real Resilience4j state machine. */
 class CircuitBreakerTest {
 
     private final GatewayHealth health = new GatewayHealth(new GatewayProperties(

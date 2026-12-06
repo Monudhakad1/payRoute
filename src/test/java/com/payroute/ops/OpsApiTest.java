@@ -21,7 +21,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 9: the read-only operations API contracts. */
+/** The read-only operations API contracts. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class OpsApiTest extends AbstractIntegrationTest {
 

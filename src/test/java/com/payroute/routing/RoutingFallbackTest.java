@@ -20,7 +20,7 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 6a: with Redis unreachable, routing still answers, using static weights. */
+/** With Redis unreachable, routing still answers, using static weights. */
 class RoutingFallbackTest {
 
     @Test

@@ -149,7 +149,7 @@ services:
 
   certbot:
     image: certbot/certbot:v3.0.1
-    # Renews twice a day; nginx reloads certificates on its own schedule (see README).
+    # Renews twice a day; reload nginx afterwards to pick up a new certificate (see README, "Deployment").
     entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
     volumes:
       - certbot-www:/var/www/certbot

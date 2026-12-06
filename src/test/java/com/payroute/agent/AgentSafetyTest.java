@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Phase 13: the agent reads, proposes and explains; only an approved proposal changes anything. */
+/** The agent reads, proposes and explains; only an approved proposal changes anything. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class AgentSafetyTest extends AbstractIntegrationTest {
 

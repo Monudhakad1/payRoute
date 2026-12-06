@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 13 eval, deterministic part: proves the harness replays 48 incidents through the real
+ * Agent eval, deterministic part: proves the harness replays 48 incidents through the real
  * loop and tools and scores them correctly. It does not measure a model; the only accuracy figure
  * is the one {@link LiveModelEvalTest} prints for Claude.
  */

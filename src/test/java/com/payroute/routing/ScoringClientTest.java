@@ -15,7 +15,7 @@ import java.util.concurrent.Executors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 12: the model is optional; a slow or dead scorer costs at most its budget. */
+/** The model is optional; a slow or dead scorer costs at most its budget. */
 class ScoringClientTest {
 
     private HttpServer server;

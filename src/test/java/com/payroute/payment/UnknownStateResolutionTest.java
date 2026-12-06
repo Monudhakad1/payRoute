@@ -18,7 +18,7 @@ import java.util.function.BooleanSupplier;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Phase 7: circuit-aware routing, failover from definite failures only, and resolution of the
+ * Circuit-aware routing, failover from definite failures only, and resolution of the
  * unknown state. Every scenario checks the one thing that matters: exactly one settlement.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)

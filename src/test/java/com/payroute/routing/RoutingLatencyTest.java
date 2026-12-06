@@ -11,7 +11,7 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phase 6a: the decision path, with real Redis, stays inside its latency budget at p99. */
+/** The decision path, with real Redis, stays inside its latency budget at p99. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class RoutingLatencyTest extends AbstractIntegrationTest {
 
