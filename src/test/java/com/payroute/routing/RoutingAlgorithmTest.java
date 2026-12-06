@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phases 6a and 6c: algorithm behaviour under scripted gateway health. */
+/** Algorithm behaviour under scripted gateway health. */
 class RoutingAlgorithmTest {
 
     private static final List<String> THREE = List.of("gw_a", "gw_b", "gw_c");

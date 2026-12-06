@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Phases 6b and 9: the simulator is reproducible, and it ranks the algorithms. */
+/** The simulator is reproducible, and it ranks the algorithms. */
 class SimulatorTest {
 
     private final Simulator simulator = Simulator.standard();

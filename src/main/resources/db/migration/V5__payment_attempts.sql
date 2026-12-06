@@ -1,4 +1,4 @@
--- Phases 5 and 7: one row per gateway call, written BEFORE the call is made, so that a
+-- One row per gateway call, written BEFORE the call is made, so that a
 -- crash mid-call still leaves the gateway and reference needed to ask what happened.
 CREATE TABLE payment_attempts (
     id             BIGINT      AUTO_INCREMENT PRIMARY KEY,
